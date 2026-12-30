@@ -152,12 +152,13 @@ a:hover > .title, a.title:hover, .links a:hover { color: var(--brand); }
 
 /* mega menu */
 .mega { position: absolute; left: 0; right: 0; top: calc(100% + 8px); }
-.mega .panel { max-width: 1384px; margin: 0 auto; padding: 32px; border-radius: 24px; background: var(--surface); box-shadow: var(--shadow-m); }
+.mega .panel { max-width: 1384px; margin: 0 auto; padding: 24px 32px; border: 1px solid var(--divider); border-radius: 24px; background: var(--surface); box-shadow: var(--shadow-m); }
 .mega header { display: flex; justify-content: space-between; align-items: center; padding-bottom: 16px; border-bottom: 1px solid var(--divider); }
-.mega .close { display: flex; align-items: center; gap: 12px; padding: 8px 16px; border-radius: 16px; font-weight: 500; font-size: 14px; }
+.mega .close { display: flex; align-items: center; gap: 12px; padding: 8px 16px; border-radius: 16px; font-weight: 500; }
 .mega .close:hover { color: var(--brand); }
-.mega .cols { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; padding: 24px 16px 0; font: 500 14px/20px Roboto, Arial, sans-serif; }
-.mega .cols a { display: block; padding: 8px 0; }
+.mega .cols { display: grid; grid-template-columns: repeat(4, minmax(0, 264px)); gap: 16px; padding: 16px 0 0; font: 500 14px/20px Roboto, Arial, sans-serif; }
+.mega .cols a { display: block; padding: 8px 16px; }
+.mega .cols div > a:not(:first-child) { margin-top: 8px; }
 .mega .cols a:hover { color: var(--brand); }
 .mega .cols ul { padding-left: 16px; color: var(--text-2); }
 .scrim { position: fixed; inset: 0; z-index: 10; background: var(--scrim); }
@@ -223,7 +224,7 @@ a:hover > .title, a.title:hover, .links a:hover { color: var(--brand); }
 .rank button:hover { color: var(--brand-hover); }
 
 .player { display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: 4px 12px; padding: 12px; border-radius: 24px; background: var(--surface); box-shadow: var(--shadow-m); }
-[data-theme=dark] .player, [data-theme=dark] .drop, [data-theme=dark] .mega .panel { box-shadow: 0 0 0 1px var(--divider), var(--shadow-l); }
+[data-theme=dark] .player, [data-theme=dark] .drop { box-shadow: 0 0 0 1px var(--divider), var(--shadow-l); }
 .player .go { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: var(--brand-solid); color: #fff; }
 .player .go:hover { background: #531f5b; }
 .player .info { display: flex; justify-content: space-between; font: 500 14px/20px Roboto, Arial, sans-serif; }
