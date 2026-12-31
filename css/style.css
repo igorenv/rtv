@@ -34,6 +34,10 @@
   --shadow-m: 0 8px 16px rgba(0, 0, 0, .16);
   --shadow-l: 0 16px 32px rgba(0, 0, 0, .16);
   --side: 40px;
+  --dur-fast: 150ms;
+  --dur: 200ms;
+  --dur-slow: 300ms;
+  --ease: cubic-bezier(.2, 0, 0, 1);
 }
 [data-theme=dark] {
   color-scheme: dark;
@@ -66,7 +70,7 @@ ul, ol { list-style: none; }
 img { display: block; max-width: 100%; }
 a { color: inherit; text-decoration: none; }
 button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
-a, button { transition: color .15s, background-color .15s, border-color .15s; }
+a, button { transition: color var(--dur-fast) var(--ease), background-color var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease), scale var(--dur-fast) var(--ease); }
 :focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; border-radius: 4px; }
 [hidden] { display: none !important; }
 i[data-icon] { display: inline-flex; flex: none; width: 24px; height: 24px; }
@@ -99,7 +103,7 @@ i[data-icon] svg { width: 100%; height: 100%; }
 
 /* pictures */
 .pic { position: relative; display: block; overflow: hidden; border-radius: 16px; aspect-ratio: 16 / 9; background: var(--chip); }
-.pic img { width: 100%; height: 100%; object-fit: cover; transition: transform .3s; }
+.pic img { width: 100%; height: 100%; object-fit: cover; transition: transform var(--dur-slow) var(--ease); }
 a:hover > .pic img, a.pic:hover img { transform: scale(1.03); }
 .pic .chip { position: absolute; left: 16px; top: 16px; }
 .pic:has([src*=placeholder]) .chip { background: var(--surface); }
@@ -125,7 +129,7 @@ a:hover > .title, a.title:hover, .links a:hover { color: var(--brand); }
 .weather { position: relative; }
 .weather > button { gap: 8px; padding: 0 16px; }
 .weather > button i { color: var(--text-2); }
-.weather > button i:last-child { color: var(--text); width: 20px; height: 20px; transition: transform .2s; }
+.weather > button i:last-child { color: var(--text); width: 20px; height: 20px; transition: transform var(--dur) var(--ease); }
 .weather > button[aria-expanded=true] i:last-child { transform: rotate(180deg); }
 .weather .now { display: grid; text-align: left; font: 600 14px/16px Roboto, Arial, sans-serif; }
 .weather .now small { font: 400 12px/14px Roboto, Arial, sans-serif; color: var(--text-2); }
@@ -261,7 +265,7 @@ a:hover > .title, a.title:hover, .links a:hover { color: var(--brand); }
 .people { display: grid; gap: 16px; }
 .nine { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
 .nine a { display: block; background: var(--chip); aspect-ratio: 1; border-radius: 8px; overflow: hidden; }
-.nine img { width: 100%; height: 100%; object-fit: cover; transition: transform .3s; }
+.nine img { width: 100%; height: 100%; object-fit: cover; transition: transform var(--dur-slow) var(--ease); }
 .nine a:hover img { transform: scale(1.05); }
 .rows li { display: grid; grid-template-columns: 24px 1fr; align-items: center; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--divider); }
 .rows li i { color: var(--text-2); }
@@ -396,8 +400,8 @@ a:hover > .title, a.title:hover, .links a:hover { color: var(--brand); }
 .comment-form .btn.solid { width: auto; padding: 16px 24px; }
 
 /* ---------- Toast ---------- */
-.toast { position: fixed; z-index: 60; left: 50%; top: 24px; display: flex; align-items: center; justify-content: space-between; gap: 16px; width: 320px; max-width: calc(100vw - 32px); padding: 20px 24px; border-radius: 16px; background: var(--success); color: var(--success-text); box-shadow: var(--shadow-l); transform: translate(-50%, -160%); visibility: hidden; transition: transform .25s, visibility .25s; }
-.toast.on { transform: translate(-50%, 0); visibility: visible; }
+.toast { position: fixed; z-index: 60; left: 50%; top: 24px; display: flex; align-items: center; justify-content: space-between; gap: 16px; width: 320px; max-width: calc(100vw - 32px); padding: 20px 24px; border-radius: 16px; background: var(--success); color: var(--success-text); box-shadow: var(--shadow-l); transform: translate(-50%, -160%); visibility: hidden; opacity: 0; transition: transform var(--dur-slow) var(--ease), opacity var(--dur-slow) var(--ease), visibility var(--dur-slow); }
+.toast.on { transform: translate(-50%, 0); visibility: visible; opacity: 1; }
 .toast.info { background: var(--bar); color: var(--bar-text); }
 .toast button { display: grid; place-items: center; }
 .toast button i { width: 20px; height: 20px; }
@@ -435,7 +439,7 @@ a:hover > .title, a.title:hover, .links a:hover { color: var(--brand); }
   .mobile .pill.bar.links3 { flex-wrap: wrap; justify-content: flex-start; height: auto; padding: 10px 20px; gap: 12px 20px; border-radius: 24px; width: auto; }
   .mobile .acc { border-radius: 24px; background: var(--surface); padding: 8px 24px; }
   .acc button { display: flex; justify-content: space-between; align-items: center; width: 100%; padding: 16px 0; font-weight: 600; text-align: left; }
-  .acc button i { width: 20px; height: 20px; transition: transform .2s; }
+  .acc button i { width: 20px; height: 20px; transition: transform var(--dur) var(--ease); }
   .acc button[aria-expanded=true] { color: var(--brand); }
   .acc button[aria-expanded=true] i { transform: rotate(180deg); }
   .acc button[aria-expanded=true] + ul { display: block; }
@@ -472,7 +476,7 @@ a:hover > .title, a.title:hover, .links a:hover { color: var(--brand); }
   .foot-cols { gap: 0; }
   .foot-more { gap: 32px; }
   .foot-cols h3 button { padding: 12px 0; cursor: pointer; }
-  .foot-cols h3 i { display: inline-flex; width: 20px; height: 20px; transition: transform .2s; }
+  .foot-cols h3 i { display: inline-flex; width: 20px; height: 20px; transition: transform var(--dur) var(--ease); }
   .foot-cols ul { display: none; padding: 0 0 8px; }
   .foot-cols .open ul { display: block; }
   .foot-cols .open h3 i { transform: rotate(180deg); }
@@ -515,4 +519,79 @@ a:hover > .title, a.title:hover, .links a:hover { color: var(--brand); }
 @media (max-width: 767px) {
   /* first four items, as for other long lists on phones */
   .on-demand .tile:nth-child(n+5) { display: none; }
+}
+
+/* ---------- Motion ---------- */
+/* Sliding line under the selected tab. main.js places it. */
+.tabs, .days { position: relative; }
+.tab-line { position: absolute; left: 0; bottom: 0; height: 2px; width: 0; background: var(--brand); pointer-events: none; }
+.has-line > [aria-selected] { border-bottom-color: transparent !important; }
+
+/* Main navigation line grows from the centre. */
+.nav button::after { background: var(--brand); transform: scaleX(0); }
+.nav button:hover::after, .nav button.active::after, .nav button[aria-expanded=true]::after { transform: scaleX(1); }
+.nav.open button.active:not([aria-expanded=true]):not(:hover)::after { transform: scaleX(0); }
+
+/* Live dot next to "Програм уживо". */
+.pill.bar .live { display: inline-flex; align-items: center; gap: 6px; }
+.pill.bar .live::before { content: ''; flex: none; width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+
+/* Everything below runs only if the reader has not asked for reduced motion. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  ::view-transition-group(root), ::view-transition-old(root), ::view-transition-new(root) { animation-duration: var(--dur-slow); animation-timing-function: var(--ease); }
+
+  @keyframes fade-down { from { opacity: 0; translate: 0 -8px; } }
+  @keyframes fade-up { from { opacity: 0; translate: 0 12px; } }
+
+  .nav button::after { transition: transform var(--dur) var(--ease); }
+
+  /* mega menu, dimmed background, dropdowns: the closing state is a bit quicker */
+  .mega, .drop, .scrim { transition: opacity var(--dur) var(--ease), translate var(--dur) var(--ease), display var(--dur) allow-discrete; }
+  .mega[hidden], .drop[hidden], .scrim[hidden] { opacity: 0; pointer-events: none; transition-duration: var(--dur-fast); }
+  .mega[hidden], .drop[hidden] { translate: 0 -6px; }
+  @starting-style {
+    .mega, .drop, .scrim { opacity: 0; }
+    .mega, .drop { translate: 0 -6px; }
+  }
+
+  .mobile.open { animation: fade-down var(--dur-slow) var(--ease); }
+  .comments:not([hidden]) { animation: fade-up var(--dur-slow) var(--ease); }
+  .field .err:not([hidden]) { animation: fade-down var(--dur) var(--ease); }
+  .player-slot .player.float { animation: fade-up var(--dur-slow) var(--ease); }
+
+  .side-social .tip { opacity: 0; transition: opacity var(--dur-fast) var(--ease), visibility var(--dur-fast); }
+  .side-social button:hover .tip, .side-social button:focus-visible .tip { opacity: 1; }
+  .side-social button.tip-off .tip { opacity: 0; }
+
+  .gallery .thumbs button { transition: opacity var(--dur) var(--ease), box-shadow var(--dur) var(--ease); }
+
+  .btn:active, .round:active, .player .go:active, .gallery .pic button:active { scale: .97; }
+
+  /* audio waveform */
+  .wave s { transition: background-color var(--dur-slow) var(--ease); }
+
+  @keyframes pulse { 50% { opacity: .25; } }
+  .pill.bar .live::before { animation: pulse 2s ease-in-out infinite; }
+
+  /* cards with links lift on hover; not on touch screens */
+  @media (hover: hover) {
+    :is(.card.story, .card.tile, a.card, li.card) { transition: translate var(--dur) var(--ease), box-shadow var(--dur) var(--ease); }
+    :is(.card.story, .card.tile, a.card, li.card):hover { translate: 0 -2px; box-shadow: var(--shadow-m); }
+  }
+
+  /* cards below the first screen */
+  .reveal { opacity: 0; translate: 0 12px; }
+  .reveal.in { opacity: 1; translate: 0 0; transition: opacity var(--dur-slow) var(--ease), translate var(--dur-slow) var(--ease); }
+}
+
+/* Social bar slides out and back. "motion" is added after the first paint, so nothing moves on page load. */
+@media screen and (min-width: 1200px) and (prefers-reduced-motion: no-preference) {
+  .side-social { display: grid; }
+  .side-social > * { grid-area: 1 / 1; align-self: center; justify-self: start; }
+  .motion .side-social .social, .motion .side-social .show { transition: translate var(--dur-slow) var(--ease), display var(--dur-slow) allow-discrete; }
+  .side-social.closed .social, .side-social:not(.closed) .show { translate: -100% 0; }
+  @starting-style {
+    .motion .side-social:not(.closed) .social, .motion .side-social.closed .show { translate: -100% 0; }
+  }
 }

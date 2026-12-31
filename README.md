@@ -15,6 +15,7 @@ Plain HTML, CSS and JavaScript. No build step and no libraries: open `index.html
 - `css/style.css`: design tokens at the top (light and dark), then components.
 - `js/shared.js`: everything that repeats (header, menus, sidebar widgets, footer). Change it once and all pages follow.
 - `js/main.js`: interactions.
+- Motion: durations and easing are tokens in `css/style.css`; animation rules are in its "Motion" section. All of it is off when the reader asks for reduced motion.
 - `js/icons.js`: Phosphor icons used on the pages.
 - `assets/`: logos and programme graphics exported from Figma, picture placeholders, and the Roboto font.
 

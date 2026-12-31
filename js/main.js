@@ -40,6 +40,59 @@
   }
   function render(el, html) { el.innerHTML = html; rtvIcons(el); applyScript(el); }
 
+  /* ---------- Motion ---------- */
+  var calm = matchMedia('(prefers-reduced-motion: reduce)');
+  var phone = matchMedia('(max-width: 767px)');
+  var EASE = 'cubic-bezier(.2, 0, 0, 1)';
+  // Returns null when the reader prefers reduced motion.
+  function move(el, frames, ms) { return el && !calm.matches && el.animate ? el.animate(frames, { duration: ms || 200, easing: EASE }) : null; }
+  function fade(el) { move(el, [{ opacity: 0 }, { opacity: 1 }]); }
+  // Cross-fades the whole page around a change, where the browser can.
+  function morph(change) { if (document.startViewTransition && !calm.matches) document.startViewTransition(change); else change(); }
+
+  // Opens or closes an accordion list by height. "toggle" flips the state that shows the list.
+  function slide(list, opening, toggle) {
+    if (calm.matches || !list.animate) return toggle();
+    if (opening) toggle();
+    var s = getComputedStyle(list);
+    var full = { height: list.offsetHeight + 'px', paddingTop: s.paddingTop, paddingBottom: s.paddingBottom };
+    var none = { height: '0px', paddingTop: '0px', paddingBottom: '0px' };
+    list.style.overflow = 'hidden';
+    var a = list.animate(opening ? [none, full] : [full, none], { duration: opening ? 300 : 200, easing: EASE, fill: 'forwards' });
+    list.finishSlide = function () {
+      list.finishSlide = null;
+      if (!opening) toggle();
+      a.cancel();
+      list.style.overflow = '';
+    };
+    a.onfinish = function () { if (list.finishSlide) list.finishSlide(); };
+  }
+
+  // Completes a running accordion animation, so the next tap reads the right state.
+  function settle(list) { if (list.finishSlide) list.finishSlide(); }
+
+  // Sliding line under the selected tab. It follows size changes, such as a switch to Latin script.
+  $$('.tabs, .days').forEach(function (box) {
+    if (!window.ResizeObserver) return;
+    var line = document.createElement('span');
+    line.className = 'tab-line';
+    line.setAttribute('aria-hidden', 'true');
+    box.appendChild(line);
+    box.classList.add('has-line');
+    var place = function () {
+      var t = $('[aria-selected=true]', box);
+      line.style.width = (t ? t.offsetWidth : 0) + 'px';
+      line.style.translate = (t ? t.offsetLeft : 0) + 'px 0';
+    };
+    var sizes = new ResizeObserver(place);
+    $$('button', box).forEach(function (b) { sizes.observe(b); });
+    box.addEventListener('click', function (e) {
+      if (!e.target.closest('button')) return;
+      line.style.transition = calm.matches ? '' : 'translate var(--dur) var(--ease), width var(--dur) var(--ease)';
+      setTimeout(place);
+    });
+  });
+
   /* ---------- Toast ---------- */
   var toast = document.createElement('div'), timer;
   toast.className = 'toast';
@@ -126,10 +179,19 @@
     drawPlayer();
   }
   // The player floats only while audio plays and its own place is out of view.
-  var slot = player && player.parentElement, away = false;
+  var slot = player && player.parentElement, away = false, leaving = null;
   function dock() {
     if (!slot) return;
     var float = audio.on && away;
+    if (leaving) { leaving.onfinish = null; leaving.cancel(); leaving = null; }
+    // Paused while floating: slide down first, then put it back.
+    if (!float && away && player.classList.contains('float')) {
+      leaving = move(player, [{ opacity: 1, translate: '0 0' }, { opacity: 0, translate: '0 24px' }]);
+      if (leaving) {
+        leaving.onfinish = function () { leaving = null; slot.style.height = ''; player.classList.remove('float'); };
+        return;
+      }
+    }
     // Keep the empty place the same height, so the page does not jump.
     if (float && !player.classList.contains('float')) slot.style.height = slot.offsetHeight + 'px';
     if (!float) slot.style.height = '';
@@ -157,6 +219,13 @@
     var thumbs = $$('.thumbs button', gallery);
     shot = (i + thumbs.length) % thumbs.length;
     var src = $('img', thumbs[shot]), big = $('.pic img', gallery);
+    $$('.ghost', gallery).forEach(function (g) { g.remove(); });
+    var ghost = big.cloneNode();
+    ghost.className = 'ghost';
+    ghost.alt = '';
+    ghost.style.cssText = 'position:absolute;inset:0;pointer-events:none';
+    var out = big.src !== src.src && (big.after(ghost), move(ghost, [{ opacity: 1 }, { opacity: 0 }], 300));
+    if (out) out.onfinish = function () { ghost.remove(); }; else ghost.remove();
     big.src = src.src;
     big.alt = src.alt;
     $('.count', gallery).textContent = (shot + 1) + ' / ' + thumbs.length;
@@ -235,6 +304,7 @@
     $$('.weather').forEach(function (box) {
       render($('.now', box), '<small>' + w[1] + '</small><span>' + w[2] + '°C</span>');
       $('.pill i', box).innerHTML = rtvIcon(w[3]);
+      fade($('.pill', box));
       $$('[data-city]', box).forEach(function (b, n) { b.toggleAttribute('aria-current', n === i); if (n === i) b.setAttribute('aria-current', 'true'); });
     });
     closeDrops();
@@ -248,7 +318,10 @@
     if (!hit('.weather, .share')) closeDrops();
 
     if (hit('.toast button')) return hush();
-    if ((b = hit('[data-theme-set]'))) return setTheme(b.dataset.themeSet);
+    if ((b = hit('[data-theme-set]'))) {
+      var t = b.dataset.themeSet;
+      return t === root.dataset.theme ? null : morph(function () { setTheme(t); });
+    }
     if ((b = hit('[data-lang]'))) return /Ћир|Lat/.test(b.dataset.lang) ? setScript(b.dataset.lang) : say('Овај језик још није део прототипа', true);
     if ((b = hit('[data-menu]'))) return b.dataset.menu === openKey ? closeMega() : openMega(b.dataset.menu);
     if (hit('.mega .close')) return closeMega(true);
@@ -260,10 +333,20 @@
       b.setAttribute('aria-expanded', open);
       b.setAttribute('aria-label', open ? 'Затвори мени' : 'Мени');
       b.innerHTML = '<i data-icon="' + (open ? 'x' : 'list') + '"></i>';
-      return rtvIcons(b);
+      rtvIcons(b);
+      return move(b.firstChild, [{ rotate: '-90deg', opacity: 0 }, { rotate: '0deg', opacity: 1 }]);
     }
-    if ((b = hit('.acc button'))) return b.setAttribute('aria-expanded', b.getAttribute('aria-expanded') !== 'true');
-    if ((b = hit('.foot-cols h3 button'))) return b.closest('div').classList.toggle('open');
+    if ((b = hit('.acc button'))) {
+      settle(b.nextElementSibling);
+      var opening = b.getAttribute('aria-expanded') !== 'true';
+      return slide(b.nextElementSibling, opening, function () { b.setAttribute('aria-expanded', opening); });
+    }
+    if ((b = hit('.foot-cols h3 button'))) {
+      var col = b.closest('div'), flip = function () { col.classList.toggle('open'); };
+      var list = $('ul', col);
+      settle(list);
+      return phone.matches ? slide(list, !col.classList.contains('open'), flip) : flip();
+    }
     if (hit('.side-social .hide, .side-social .show')) {
       var closed = $('.side-social').classList.toggle('closed');
       $('.side-social ' + (closed ? '.show' : '.hide')).focus({ preventScroll: true });
@@ -274,7 +357,9 @@
       all.forEach(function (t) { t.setAttribute('aria-selected', t === b); });
       var html = key === 'guide' ? RTV.guideRows(i) : key === 'latest' ? RTV.rankRows(i)
         : i === TODAY ? schedule : '<p class="empty">Сатница за овај дан још није унета у прототип.</p>';
-      return render($('[data-panel=' + key + ']', box.parentElement), html);
+      var panel = $('[data-panel=' + key + ']', box.parentElement);
+      render(panel, html);
+      return fade(panel);
     }
     if ((b = hit('[data-comment]'))) return showComments(b);
     if (hit('[data-read]')) return readAloud();
@@ -311,4 +396,24 @@
   if (bar === 'closed' || (!bar && innerWidth < 1400)) $('.side-social').classList.add('closed');
   if (location.hash && $(location.hash)) $(location.hash).scrollIntoView();
   watch();
+
+  // Cards that start below the first screen fade in once, when scrolled to.
+  if (window.IntersectionObserver && !calm.matches) {
+    var seen = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        var el = en.target;
+        seen.unobserve(el);
+        el.classList.add('in');
+        // Remove both classes afterwards, so no style is left on the card.
+        setTimeout(function () { el.classList.remove('reveal', 'in'); }, 350);
+      });
+    }, { rootMargin: '0px 0px -40px 0px' });
+    $$('main .card').forEach(function (el) {
+      if (el.parentElement.closest('.card') || el.querySelector('.player') || el.getBoundingClientRect().top <= innerHeight) return;
+      el.classList.add('reveal');
+      seen.observe(el);
+    });
+  }
+  requestAnimationFrame(function () { requestAnimationFrame(function () { root.classList.add('motion'); }); });
 })();
