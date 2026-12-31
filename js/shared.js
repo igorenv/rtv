@@ -57,7 +57,7 @@
       '<span class="now"><small>НС</small><span>14°C</span></span>' + icon('caret-down') + '</button>' +
       '<div class="drop" hidden>' + WEATHER.map(function (w, i) {
         return '<button type="button" data-city="' + i + '"' + (i ? '' : ' aria-current="true"') + '>' + icon(w[3]) + '<span>' + w[0] + ' ' + w[2] + '°C</span></button>';
-      }).join('') + '<button type="button" class="all" data-soon>Сви градови</button></div></div>';
+      }).join('') + '<a class="all" href="vreme.html">Сви градови</a></div></div>';
   }
   var theme = '<div class="theme"><button type="button" data-theme-set="light" aria-label="Светла тема">' + icon('sun') + '</button><button type="button" data-theme-set="dark" aria-label="Тамна тема">' + icon('moon') + '</button></div>';
   function langs(cls) {
@@ -132,7 +132,7 @@
     weather: function () {
       return '<section class="card widget"><h2 class="h24">Време у Војводини</h2><ul class="rows">' + WEATHER.map(function (w) {
         return '<li>' + icon(w[3]) + '<span>' + w[0] + ' ' + w[2] + '°C</span></li>';
-      }).join('') + '</ul><div><a class="btn" href="#">Сви градови</a></div></section>';
+      }).join('') + '</ul><div><a class="btn" href="vreme.html">Сви градови</a></div></section>';
     }
   };
 

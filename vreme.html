@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="sr-Cyrl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Временска прогноза - РТВ</title>
+  <meta name="description" content="Прототип стране временске прогнозе за RTV Website 2.0">
+  <link rel="icon" href="assets/logo/rtv.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <script>try { document.documentElement.dataset.theme = localStorage.getItem('rtv-theme') || 'light'; } catch (e) {}</script>
+</head>
+<body data-section="">
+<a class="skip" href="#main">Пређи на садржај</a>
+<div data-part="header"></div>
+<div data-part="social"></div>
+
+<main id="main" class="wrap page stack">
+  <nav aria-label="Путања"><ol class="crumbs"><li><a href="index.html">Почетна</a></li><li><a href="vreme.html" aria-current="page">Временска прогноза</a></li></ol></nav>
+
+  <div class="art-grid">
+    <div class="art-col cities">
+      <header class="card page-intro"><div><h1 class="h32">Временска прогноза</h1><p class="meta">Недеља, 27. децембар 2026.</p></div>
+        <ul><li><a class="btn" href="#novi-sad">Нови Сад</a></li><li><a class="btn" href="#beograd">Београд</a></li><li><a class="btn" href="#subotica">Суботица</a></li><li><a class="btn" href="#sombor">Сомбор</a></li><li><a class="btn" href="#becej">Бечеј</a></li><li><a class="btn" href="#vrbas">Врбас</a></li><li><a class="btn" href="#zrenjanin">Зрењанин</a></li><li><a class="btn" href="#kikinda">Кикинда</a></li><li><a class="btn" href="#vrsac">Вршац</a></li><li><a class="btn" href="#pancevo">Панчево</a></li><li><a class="btn" href="#sremska-mitrovica">Сремска Митровица</a></li><li><a class="btn" href="#ruma">Рума</a></li><li><a class="btn" href="#sid">Шид</a></li></ul>
+      </header>
+      <section class="card city" id="novi-sad" aria-labelledby="novi-sad-h">
+        <header><h2 class="h24" id="novi-sad-h">Нови Сад</h2><p class="air">Квалитет ваздуха: одличан · 11:20</p></header>
+        <ul class="forecast">
+          <li><h3>Тренутно</h3><p class="temp"><i data-icon="w-moon"></i><span><b>5°C</b></span></p><p class="meta">Ведро</p><p class="meta facts"><span><i data-icon="drop"></i><span class="sr">Влажност </span>81%</span><span><i data-icon="wind"></i><span class="sr">Ветар </span>1 m/s</span></p></li>
+          <li><h3>Данас</h3><p class="temp"><i data-icon="w-cloud-sun"></i><span><b>6°C</b><span class="low">0°C</span></span></p><p class="meta">Променљиво облачно</p><p class="meta facts"><span>UV 1</span><span><i data-icon="wind"></i><span class="sr">Ветар </span>1 m/s</span></p></li>
+          <li><h3>Понедељак</h3><p class="temp"><i data-icon="w-cloud-sun-rain"></i><span><b>7°C</b><span class="low">2°C</span></span></p><p class="meta">Променљиво облачно са кишом</p><p class="meta facts"><span><i data-icon="wind"></i><span class="sr">Ветар </span>3 m/s</span></p></li>
+          <li><h3>Уторак</h3><p class="temp"><i data-icon="w-cloud-sun"></i><span><b>9°C</b><span class="low">4°C</span></span></p><p class="meta">Променљиво облачно</p><p class="meta facts"><span>UV 1</span><span><i data-icon="wind"></i><span class="sr">Ветар </span>3 m/s</span></p></li>
+        </ul>
+      </section>
+      <section class="card city" id="beograd" aria-labelledby="beograd-h">
+        <header><h2 class="h24" id="beograd-h">Београд</h2></header>
+        <ul class="forecast">
+          <li><h3>Тренутно</h3><p class="temp"><i data-icon="w-moon"></i><span><b>5°C</b></span></p><p class="meta">Ведро</p><p class="meta facts"><span><i data-icon="drop"></i><span class="sr">Влажност </span>74%</span><span><i data-icon="wind"></i><span class="sr">Ветар </span>1 m/s</span></p></li>
+          <li><h3>Данас</h3><p class="temp"><i data-icon="w-cloud-sun"></i><span><b>7°C</b><span class="low">2°C</span></span></p><p class="meta">Променљиво облачно</p><p class="meta facts"><span><i data-icon="wind"></i><span class="sr">Ветар </span>1 m/s</span></p></li>
+          <li><h3>Понедељак</h3><p class="temp"><i data-icon="w-cloud-sun-rain"></i><span><b>6°C</b><span class="low">2°C</span></span></p><p class="meta">Променљиво облачно са кишом</p><p class="meta facts"><span><i data-icon="wind"></i><span class="sr">Ветар </span>3 m/s</span></p></li>
+          <li><h3>Уторак</h3><p class="temp"><i data-icon="w-cloud-sun"></i><span><b>9°C</b><span class="low">4°C</span></span></p><p class="meta">Променљиво облачно</p><p class="meta facts"><span>UV 1</span><span><i data-icon="wind"></i><span class="sr">Ветар </span>3 m/s</span></p></li>
+        </ul>
+      </section>
+      <section class="card city" id="subotica" aria-labelledby="subotica-h">
+        <header><h2 class="h24" id="subotica-h">Суботица</h2></header>
+        <ul class="forecast">
+          <li><h3>Тренутно</h3><p class="temp"><i data-icon="w-cloud"></i><span><b>3°C</b></span></p><p class="meta">Облачно</p><p class="meta facts"><span><i data-icon="drop"></i><span class="sr">Влажност </span>89%</span><span><i data-icon="wind"></i><span class="sr">Ветар </span>1 m/s</span></p></li>
+          <li><h3>Данас</h3><p class="temp"><i data-icon="w-cloud-sun"></i><span><b>3°C</b><span class="low">0°C</span></span></p><p class="meta">Променљиво облачно</p><p class="meta facts"><span>UV 1</span><span><i data-icon="wind"></i><span class="sr">Ветар </span>1 m/s</span></p></li>
+          <li><h3>Понедељак</h3><p class="temp"><i data-icon="w-cloud-sun-rain"></i><span><b>7°C</b><span class="low">2°C</span></span></p><p class="meta">Променљиво облачно са кишом</p><p class="meta facts"><span><i data-icon="wind"></i><span class="sr">Ветар </span>5 m/s</span></p></li>
+          <li><h3>Уторак</h3><p class="temp"><i data-icon="w-cloud-sun"></i><span><b>9°C</b><span class="low">3°C</span></span></p><p class="meta">Променљиво облачно</p><p class="meta facts"><span><i data-icon="wind"></i><span class="sr">Ветар </span>6 m/s</span></p></li>
+        </ul>
+      </section>
+      <section class="card city" id="sombor" aria-labelledby="sombor-h">
+        <header><h2 class="h24" id="sombor-h">Сомбор</h2></header>
+        <ul class="forecast">
+          <li><h3>Тренутно</h3><p class="temp"><i data-icon="w-cloud"></i><span><b>4°C</b></span></p><p class="meta">Облачно</p><p class="meta facts"><span><i data-icon="drop"></i><span class="sr">Влажност </span>83%</span><span><i data-icon="wind"></i><span class="sr">Ветар </span>1 m/s</span></p></li>
+          <li><h3>Данас</h3><p class="temp"><i data-icon="w-cloud-fog"></i><span><b>4°C</b><span class="low">0°C</span></span></p><p class="meta">Магла</p><p class="meta facts"><span>UV 1</span><span><i data-icon="wind"></i><span class="sr">Ветар </span>1 m/s</span></p></li>
+          <li><h3>Понедељак</h3><p class="temp"><i data-icon="w-cloud-sun-rain"></i><span><b>7°C</b><span class="low">3°C</span></span></p><p class="meta">Променљиво облачно са кишом</p><p class="meta facts"><span><i data-icon="wind"></i><span class="sr">Ветар </span>3 m/s</span></p></li>
+          <li><h3>Уторак</h3><p class="temp"><i data-icon="w-cloud"></i><span><b>9°C</b><span class="low">3°C</span></span></p><p class="meta">Облачно</p><p class="meta facts"><span>UV 1</span><span><i data-icon="wind"></i><span class="sr">Ветар </span>3 m/s</span></p></li>
+        </ul>
+      </section>
+      <section class="card city" id="becej" aria-labelledby="becej-h">
+        <header><h2 class="h24" id="becej-h">Бечеј</h2></header>
+        <ul class="forecast">
+          <li><h3>Тренутно</h3><p class="temp"><i data-icon="w-cloud-moon"></i><span><b>4°C</b></span></p><p class="meta">Променљиво облачно</p><p class="meta facts"><span><i data-icon="drop"></i><span class="sr">Влажност </span>82%</span><span><i data-icon="wind"></i><span class="sr">Ветар </span>1 m/s</span></p></li>
+          <li><h3>Данас</h3><p class="temp"><i data-icon="w-cloud-sun"></i><span><b>5°C</b><span class="low">0°C</span></span></p><p class="meta">Променљиво облачно</p><p class="meta facts"><span><i data-icon="wind"></i><span class="sr">Ветар </span>1 m/s</span></p></li>
+          <li><h3>Понедељак</h3><p class="temp"><i data-icon="w-cloud"></i><span><b>6°C</b><span class="low">2°C</span></span></p><p class="meta">Облачно</p><p class="meta facts"><span><i data-icon="wind"></i><span class="sr">Ветар </span>4 m/s</span></p></li>
+          <li><h3>Уторак</h3><p class="temp"><i data-icon="w-sun"></i><span><b>10°C</b><span class="low">3°C</span></span></p><p class="meta">Ведро</p><p class="meta facts"><span>UV 1</span><span><i data-icon="wind"></i><span class="sr">Ветар </span>4 m/s</span></p></li>
+        </ul>
+      </section>
+      <section class="card city" id="vrbas" aria-labelledby="vrbas-h">
+        <header><h2 class="h24" id="vrbas-h">Врбас</h2></header>
+        <ul class="forecast">
+          <li><h3>Тренутно</h3><p class="temp"><i data-icon="w-moon"></i><span><b>5°C</b></span></p><p class="meta">Ведро</p><p class="meta facts"><span><i data-icon="drop"></i><span class="sr">Влажност </span>81%</span><span><i data-icon="wind"></i><span class="sr">Ветар </span>1 m/s</span></p></li>
+          <li><h3>Данас</h3><p class="temp"><i data-icon="w-cloud-sun"></i><span><b>6°C</b><span class="low">1°C</span></span></p><p class="meta">Променљиво облачно</p><p class="meta facts"><span>UV 1</span><span><i data-icon="wind"></i><span class="sr">Ветар </span>1 m/s</span></p></li>
+          <li><h3>Понедељак</h3><p class="temp"><i data-icon="w-cloud-sun-rain"></i><span><b>7°C</b><span class="low">3°C</span></span></p><p class="meta">Променљиво облачно са кишом</p><p class="meta facts"><span><i data-icon="wind"></i><span class="sr">Ветар </span>3 m/s</span></p></li>
+          <li><h3>Уторак</h3><p class="temp"><i data-icon="w-cloud-sun"></i><span><b>9°C</b><span class="low">4°C</span></span></p><p class="meta">Променљиво облачно</p><p class="meta facts"><span>UV 1</span><span><i data-icon="wind"></i><span class="sr">Ветар </span>3 m/s</span></p></li>
+        </ul>
+      </section>
+      <section class="card city" id="zrenjanin" aria-labelledby="zrenjanin-h">
+        <header><h2 class="h24" id="zrenjanin-h">Зрењанин</h2></header>
+        <ul class="forecast">
+          <li><h3>Тренутно</h3><p class="temp"><i data-icon="w-cloud-moon"></i><span><b>4°C</b></span></p><p class="meta">Променљиво облачно</p><p class="meta facts"><span><i data-icon="drop"></i><span class="sr">Влажност </span>82%</span><span><i data-icon="wind"></i><span class="sr">Ветар </span>1 m/s</span></p></li>
+          <li><h3>Данас</h3><p class="temp"><i data-icon="w-cloud-sun"></i><span><b>5°C</b><span class="low">0°C</span></span></p><p class="meta">Променљиво облачно</p><p class="meta facts"><span><i data-icon="wind"></i><span class="sr">Ветар </span>1 m/s</span></p></li>
+          <li><h3>Понедељак</h3><p class="temp"><i data-icon="w-cloud"></i><span><b>6°C</b><span class="low">2°C</span></span></p><p class="meta">Облачно</p><p class="meta facts"><span><i data-icon="wind"></i><span class="sr">Ветар </span>4 m/s</span></p></li>
+          <li><h3>Уторак</h3><p class="temp"><i data-icon="w-sun"></i><span><b>10°C</b><span class="low">3°C</span></span></p><p class="meta">Ведро</p><p class="meta facts"><span>UV 1</span><span><i data-icon="wind"></i><span class="sr">Ветар </span>4 m/s</span></p></li>
+        </ul>
+      </section>
+      <section class="card city" id="kikinda" aria-labelledby="kikinda-h">
+        <header><h2 class="h24" id="kikinda-h">Кикинда</h2></header>
+        <ul class="forecast">
+          <li><h3>Тренутно</h3><p class="temp"><i data-icon="w-cloud-moon"></i><span><b>3°C</b></span></p><p class="meta">Променљиво облачно</p><p class="meta facts"><span><i data-icon="drop"></i><span class="sr">Влажност </span>85%</span><span><i data-icon="wind"></i><span class="sr">Ветар </span>1 m/s</span></p></li>
+          <li><h3>Данас</h3><p class="temp"><i data-icon="w-cloud-sun"></i><span><b>4°C</b><span class="low">0°C</span></span></p><p class="meta">Променљиво облачно</p><p class="meta facts"><span><i data-icon="wind"></i><span class="sr">Ветар </span>1 m/s</span></p></li>
+          <li><h3>Понедељак</h3><p class="temp"><i data-icon="w-cloud-sun-rain"></i><span><b>6°C</b><span class="low">1°C</span></span></p><p class="meta">Променљиво облачно са кишом</p><p class="meta facts"><span><i data-icon="wind"></i><span class="sr">Ветар </span>5 m/s</span></p></li>
+          <li><h3>Уторак</h3><p class="temp"><i data-icon="w-sun"></i><span><b>10°C</b><span class="low">3°C</span></span></p><p class="meta">Ведро</p><p class="meta facts"><span>UV 1</span><span><i data-icon="wind"></i><span class="sr">Ветар </span>5 m/s</span></p></li>
+        </ul>
+      </section>
+      <section class="card city" id="vrsac" aria-labelledby="vrsac-h">
+        <header><h2 class="h24" id="vrsac-h">Вршац</h2></header>
+        <ul class="forecast">
+          <li><h3>Тренутно</h3><p class="temp"><i data-icon="w-cloud"></i><span><b>4°C</b></span></p><p class="meta">Облачно</p><p class="meta facts"><span><i data-icon="drop"></i><span class="sr">Влажност </span>79%</span><span><i data-icon="wind"></i><span class="sr">Ветар </span>1 m/s</span></p></li>
+          <li><h3>Данас</h3><p class="temp"><i data-icon="w-cloud"></i><span><b>5°C</b><span class="low">1°C</span></span></p><p class="meta">Облачно</p><p class="meta facts"><span><i data-icon="wind"></i><span class="sr">Ветар </span>1 m/s</span></p></li>
+          <li><h3>Понедељак</h3><p class="temp"><i data-icon="w-cloud-sun-rain"></i><span><b>5°C</b><span class="low">2°C</span></span></p><p class="meta">Променљиво облачно са кишом</p><p class="meta facts"><span><i data-icon="wind"></i><span class="sr">Ветар </span>2 m/s</span></p></li>
+          <li><h3>Уторак</h3><p class="temp"><i data-icon="w-sun"></i><span><b>9°C</b><span class="low">2°C</span></span></p><p class="meta">Ведро</p><p class="meta facts"><span>UV 1</span><span><i data-icon="wind"></i><span class="sr">Ветар </span>4 m/s</span></p></li>
+        </ul>
+      </section>
+      <section class="card city" id="pancevo" aria-labelledby="pancevo-h">
+        <header><h2 class="h24" id="pancevo-h">Панчево</h2></header>
+        <ul class="forecast">
+          <li><h3>Тренутно</h3><p class="temp"><i data-icon="w-cloud-moon"></i><span><b>4°C</b></span></p><p class="meta">Променљиво облачно</p><p class="meta facts"><span><i data-icon="drop"></i><span class="sr">Влажност </span>80%</span><span><i data-icon="wind"></i><span class="sr">Ветар </span>1 m/s</span></p></li>
+          <li><h3>Данас</h3><p class="temp"><i data-icon="w-cloud"></i><span><b>6°C</b><span class="low">1°C</span></span></p><p class="meta">Облачно</p><p class="meta facts"><span><i data-icon="wind"></i><span class="sr">Ветар </span>1 m/s</span></p></li>
+          <li><h3>Понедељак</h3><p class="temp"><i data-icon="w-cloud-fog"></i><span><b>6°C</b><span class="low">1°C</span></span></p><p class="meta">Магла</p><p class="meta facts"><span><i data-icon="wind"></i><span class="sr">Ветар </span>4 m/s</span></p></li>
+          <li><h3>Уторак</h3><p class="temp"><i data-icon="w-cloud-sun"></i><span><b>10°C</b><span class="low">3°C</span></span></p><p class="meta">Променљиво облачно</p><p class="meta facts"><span>UV 1</span><span><i data-icon="wind"></i><span class="sr">Ветар </span>3 m/s</span></p></li>
+        </ul>
+      </section>
+      <section class="card city" id="sremska-mitrovica" aria-labelledby="sremska-mitrovica-h">
+        <header><h2 class="h24" id="sremska-mitrovica-h">Сремска Митровица</h2></header>
+        <ul class="forecast">
+          <li><h3>Тренутно</h3><p class="temp"><i data-icon="w-moon"></i><span><b>5°C</b></span></p><p class="meta">Ведро</p><p class="meta facts"><span><i data-icon="drop"></i><span class="sr">Влажност </span>78%</span><span><i data-icon="wind"></i><span class="sr">Ветар </span>1 m/s</span></p></li>
+          <li><h3>Данас</h3><p class="temp"><i data-icon="w-sun"></i><span><b>7°C</b><span class="low">0°C</span></span></p><p class="meta">Ведро</p><p class="meta facts"><span>UV 1</span><span><i data-icon="wind"></i><span class="sr">Ветар </span>1 m/s</span></p></li>
+          <li><h3>Понедељак</h3><p class="temp"><i data-icon="w-cloud-sun-rain"></i><span><b>8°C</b><span class="low">2°C</span></span></p><p class="meta">Променљиво облачно са кишом</p><p class="meta facts"><span><i data-icon="wind"></i><span class="sr">Ветар </span>4 m/s</span></p></li>
+          <li><h3>Уторак</h3><p class="temp"><i data-icon="w-sun"></i><span><b>10°C</b><span class="low">3°C</span></span></p><p class="meta">Ведро</p><p class="meta facts"><span>UV 1</span><span><i data-icon="wind"></i><span class="sr">Ветар </span>3 m/s</span></p></li>
+        </ul>
+      </section>
+      <section class="card city" id="ruma" aria-labelledby="ruma-h">
+        <header><h2 class="h24" id="ruma-h">Рума</h2></header>
+        <ul class="forecast">
+          <li><h3>Тренутно</h3><p class="temp"><i data-icon="w-moon"></i><span><b>5°C</b></span></p><p class="meta">Ведро</p><p class="meta facts"><span><i data-icon="drop"></i><span class="sr">Влажност </span>78%</span><span><i data-icon="wind"></i><span class="sr">Ветар </span>1 m/s</span></p></li>
+          <li><h3>Данас</h3><p class="temp"><i data-icon="w-sun"></i><span><b>7°C</b><span class="low">0°C</span></span></p><p class="meta">Ведро</p><p class="meta facts"><span>UV 1</span><span><i data-icon="wind"></i><span class="sr">Ветар </span>1 m/s</span></p></li>
+          <li><h3>Понедељак</h3><p class="temp"><i data-icon="w-cloud-sun-rain"></i><span><b>8°C</b><span class="low">2°C</span></span></p><p class="meta">Променљиво облачно са кишом</p><p class="meta facts"><span><i data-icon="wind"></i><span class="sr">Ветар </span>4 m/s</span></p></li>
+          <li><h3>Уторак</h3><p class="temp"><i data-icon="w-sun"></i><span><b>10°C</b><span class="low">3°C</span></span></p><p class="meta">Ведро</p><p class="meta facts"><span>UV 1</span><span><i data-icon="wind"></i><span class="sr">Ветар </span>3 m/s</span></p></li>
+        </ul>
+      </section>
+      <section class="card city" id="sid" aria-labelledby="sid-h">
+        <header><h2 class="h24" id="sid-h">Шид</h2></header>
+        <ul class="forecast">
+          <li><h3>Тренутно</h3><p class="temp"><i data-icon="w-cloud"></i><span><b>24°C</b></span></p><p class="meta">Облачно</p><p class="meta facts"><span><i data-icon="drop"></i><span class="sr">Влажност </span>62%</span><span><i data-icon="wind"></i><span class="sr">Ветар </span>8 m/s</span></p></li>
+          <li><h3>Данас</h3><p class="temp"><i data-icon="w-cloud"></i><span><b>24°C</b><span class="low">23°C</span></span></p><p class="meta">Облачно</p><p class="meta facts"><span>UV 6</span><span><i data-icon="wind"></i><span class="sr">Ветар </span>9 m/s</span></p></li>
+          <li><h3>Понедељак</h3><p class="temp"><i data-icon="w-cloud-sun"></i><span><b>24°C</b><span class="low">22°C</span></span></p><p class="meta">Променљиво облачно</p><p class="meta facts"><span>UV 6</span><span><i data-icon="wind"></i><span class="sr">Ветар </span>10 m/s</span></p></li>
+          <li><h3>Уторак</h3><p class="temp"><i data-icon="w-sun"></i><span><b>24°C</b><span class="low">21°C</span></span></p><p class="meta">Ведро</p><p class="meta facts"><span>UV 7</span><span><i data-icon="wind"></i><span class="sr">Ветар </span>9 m/s</span></p></li>
+        </ul>
+      </section>
+    </div>
+    <aside class="rail">
+      <div data-part="instagram"></div>
+      <div data-part="photo"></div>
+    </aside>
+  </div>
+</main>
+
+
+<div data-part="footer"></div>
+<p class="proto">Прототип, није званични сајт РТВ</p>
+<script src="js/icons.js"></script>
+<script src="js/shared.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

@@ -241,6 +241,8 @@
   }
 
   var SOON = 'Ова страница још није део прототипа';
+  // Schedule page: only the third day (Thursday) has content in the design.
+  var TODAY = 2, days = $('[data-panel=days]'), schedule = days ? days.innerHTML : '';
   document.addEventListener('click', function (e) {
     var hit = function (s) { return e.target.closest(s); }, b;
     if (!hit('.weather, .share')) closeDrops();
@@ -270,7 +272,9 @@
     if ((b = hit('[data-tabs] button'))) {
       var box = b.parentElement, all = $$('button', box), i = all.indexOf(b), key = box.dataset.tabs;
       all.forEach(function (t) { t.setAttribute('aria-selected', t === b); });
-      return render($('[data-panel=' + key + ']', box.parentElement), key === 'guide' ? RTV.guideRows(i) : RTV.rankRows(i));
+      var html = key === 'guide' ? RTV.guideRows(i) : key === 'latest' ? RTV.rankRows(i)
+        : i === TODAY ? schedule : '<p class="empty">Сатница за овај дан још није унета у прототип.</p>';
+      return render($('[data-panel=' + key + ']', box.parentElement), html);
     }
     if ((b = hit('[data-comment]'))) return showComments(b);
     if (hit('[data-read]')) return readAloud();

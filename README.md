@@ -9,6 +9,8 @@ Plain HTML, CSS and JavaScript. No build step and no libraries: open `index.html
 | Homepage | `index.html` | RTV Naslovna |
 | Article | `vest.html` | RTV jedna vest |
 | First TV programme | `prvi-program.html` | RTV Prvi program |
+| TV 1 schedule | `satnica.html` | RTV Satnica |
+| Weather | `vreme.html` | RTV Vreme |
 
 - `css/style.css`: design tokens at the top (light and dark), then components.
 - `js/shared.js`: everything that repeats (header, menus, sidebar widgets, footer). Change it once and all pages follow.
@@ -25,7 +27,8 @@ Light and dark theme, mega menu, mobile menu, weather city picker, Cyrillic to L
 - All photos are placeholders.
 - The audio player counts time but plays no sound.
 - "Најчитаније" uses the same five stories in a sample order, because the design only shows "Најновије".
-- The schedule has content only for ТВ 1.
+- The schedule has content only for ТВ 1, and the schedule page only for Thursday.
+- Weather figures are a snapshot from the design (27.12.2026).
 - Search, live stream, sending comments, sharing to networks and the other languages show a short message.
 - Links to pages that are not in the prototype show the same kind of message.
 - On phones, long lists show the first four items, as in the Figma phone layouts.

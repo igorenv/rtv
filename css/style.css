@@ -134,7 +134,7 @@ a:hover > .title, a.title:hover, .links a:hover { color: var(--brand); }
 .weather .drop button { display: flex; align-items: center; gap: 16px; width: 100%; padding: 12px 16px; border-radius: 16px; text-align: left; }
 .weather .drop button:hover, .weather .drop button[aria-current=true] { background: var(--highlight); }
 .weather .drop button i { color: var(--text-2); }
-.weather .drop .all { color: var(--brand); font-weight: 500; }
+.weather .drop .all { display: block; padding: 12px 16px; color: var(--brand); font-weight: 500; }
 .theme { display: flex; width: 96px; height: 40px; border-radius: 28px; overflow: hidden; background: var(--surface); flex: none; }
 .theme button { flex: 1; display: grid; place-items: center; }
 .theme button[aria-pressed=true] { background: var(--toggle-on); color: var(--toggle-on-icon); }
@@ -325,6 +325,39 @@ a:hover > .title, a.title:hover, .links a:hover { color: var(--brand); }
 .live .words p { font-weight: 500; color: var(--text-2); }
 .live .words p.t14 { font-weight: 400; }
 
+/* ---------- Weather page ---------- */
+.cities { gap: 24px; }
+.page-intro { display: grid; gap: 16px; }
+.page-intro ul { display: flex; flex-wrap: wrap; gap: 12px; }
+.page-intro .btn { padding: 7px 15px; color: var(--text); border-color: transparent; background: var(--inset); }
+.city { display: grid; gap: 16px; scroll-margin-top: 16px; }
+.city header { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
+.air { padding: 4px 12px; border-radius: 99px; background: var(--success); color: var(--success-text); font: 500 14px/20px Roboto, Arial, sans-serif; }
+.forecast { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.forecast li { display: grid; align-content: start; gap: 8px; padding: 12px; border-radius: 16px; background: var(--inset); }
+.forecast h3 { font: 600 14px/20px Roboto, Arial, sans-serif; }
+.forecast .temp { display: flex; align-items: center; gap: 8px; }
+.forecast .temp i { width: 48px; height: 48px; }
+.forecast .temp b { display: block; font: 600 32px/40px Roboto, Arial, sans-serif; }
+.forecast .low { display: block; color: var(--text-2); }
+.forecast .meta { font-size: 12px; line-height: 18px; }
+.forecast .facts, .forecast .facts span { display: flex; align-items: center; gap: 4px; }
+.forecast .facts { gap: 12px; }
+.forecast .facts i { width: 16px; height: 16px; }
+
+/* ---------- Schedule page ---------- */
+.schedule { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: 8px; }
+.days { display: flex; overflow-x: auto; }
+.days button { flex: 1 0 auto; min-width: 96px; padding: 12px 16px; border-bottom: 2px solid transparent; text-align: left; font-weight: 600; }
+.days button small { display: block; font-weight: 400; font-size: 14px; color: var(--text-2); }
+.days button:hover { color: var(--brand); }
+.days button[aria-selected=true] { border-color: var(--brand); }
+.days button:focus-visible { outline-offset: -2px; }
+.guide li > div { display: grid; grid-template-columns: 44px 1fr 20px; align-items: center; gap: 16px; padding: 8px 12px; }
+.on-demand { align-content: start; }
+.on-demand > div { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.on-demand .tile { gap: 12px; }
+
 /* ---------- Footer ---------- */
 .footer { display: grid; gap: 40px; padding: 32px; }
 .foot-cols { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 24px; }
@@ -462,7 +495,7 @@ a:hover > .title, a.title:hover, .links a:hover { color: var(--brand); }
   .art-grid .rail .player .tools { grid-column: 2; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
-@media print { .header, .side-social, .rail, .footer, .phone-social, .actions, .toast, .related, .crumbs, .comments { display: none !important; } .art-grid { display: block; } }
+@media print { .header, .side-social, .rail, .footer, .phone-social, .days, .actions, .toast, .related, .crumbs, .comments { display: none !important; } .art-grid { display: block; } }
 
 /* ---------- Floating player (while audio plays and its place is out of view) ---------- */
 .player-slot .player.float { position: fixed; z-index: 30; left: 50%; bottom: 48px; transform: translateX(-50%); width: min(472px, calc(100vw - 32px)); grid-template-columns: 48px minmax(0, 1fr) auto; align-items: center; border-radius: 36px; box-shadow: var(--shadow-l); }
@@ -473,3 +506,11 @@ a:hover > .title, a.title:hover, .links a:hover { color: var(--brand); }
   .player-slot .player.float .tools { grid-column: 2; }
 }
 @media print { .player-slot .player.float { display: none; } }
+
+@media (max-width: 1199px) {
+  .forecast { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 767px) {
+  /* first four items, as for other long lists on phones */
+  .on-demand .tile:nth-child(n+5) { display: none; }
+}
