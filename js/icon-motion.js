@@ -39,7 +39,9 @@
     list: function (s) {
       s.querySelectorAll('[data-p=row]').forEach(function (l, i) { run(l, steps(['translateX(0)', 'translateX(16px)', 'translateX(0)']), 400, i * 80); });
     },
-    x: turn(90), cross: swing, orthodox: swing, 'star-of-david': turn(60), 'star-and-crescent': rock,
+    x: turn(90),
+    // religious symbols stay still
+    cross: null, orthodox: null, 'star-of-david': null, 'star-and-crescent': null,
     'arrow-up': nudge(0, -3), 'arrow-right': nudge(3, 0),
     'caret-up': nudge(0, -2), 'caret-down': nudge(0, 2), 'caret-left': nudge(-2, 0), 'caret-right': nudge(2, 0),
     'paper-plane-tilt': nudge(3, -3), 'pencil-simple-line': swing, printer: fall,
@@ -61,7 +63,8 @@
     h.querySelectorAll(ICONS).forEach(function (s) {
       // icons inside a nested link or button belong to that one
       if (host(s) !== h || (s.getAnimations && s.getAnimations({ subtree: true }).length)) return;
-      (MOVES[s.dataset.ic] || pop)(s);
+      var motion = MOVES[s.dataset.ic];
+      if (motion !== null) (motion || pop)(s);
     });
   }
   document.addEventListener('pointerover', function (e) {
