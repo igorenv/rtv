@@ -35,7 +35,7 @@
     return '<a href="' + to + '">' + text + '</a>';
   }
   function logo(name, alt, href, cls) {
-    return '<a href="' + (href || '#') + '"><img' + (cls ? ' class="' + cls + '"' : '') + ' src="assets/logo/' + name + '.svg" alt="' + alt + '"></a>';
+    return '<a class="ch" href="' + (href || '#') + '"><img' + (cls ? ' class="' + cls + '"' : '') + ' src="assets/logo/' + name + '.svg" alt="' + alt + '"></a>';
   }
   function socialLinks() {
     return SOCIAL.map(function (s) {
@@ -90,7 +90,7 @@
         '</div><div class="wrap mega" hidden></div></header><div class="scrim" hidden></div>';
     },
     social: function () {
-      return '<aside class="side-social" aria-label="Друштвене мреже"><div class="social">' + socialLinks() + '<button type="button" class="hide" aria-label="Сакриј" title="Сакриј">' + icon('caret-left') + '</button></div><button type="button" class="show" aria-label="Прикажи" title="Прикажи">' + icon('caret-right') + '</button></aside>';
+      return '<aside class="side-social" aria-label="Друштвене мреже"><div class="social">' + socialLinks() + '<button type="button" class="hide" aria-label="Сакриј друштвене мреже" aria-expanded="true">' + icon('caret-left') + '<span class="tip" aria-hidden="true">Сакриј</span></button></div><button type="button" class="show" aria-label="Прикажи друштвене мреже" aria-expanded="false">' + icon('caret-right') + '<span class="tip" aria-hidden="true">Прикажи</span></button></aside>';
     },
     footer: function () {
       return '<div class="wrap phone-social"><div class="social">' + socialLinks() + '</div></div>' +
@@ -112,9 +112,9 @@
     latest: function () {
       return '<section class="card widget" data-reader><div class="tabs two" role="tablist" data-tabs="latest"><button type="button" role="tab" aria-selected="true">Најновије</button><button type="button" role="tab" aria-selected="false">Најчитаније</button></div>' +
         '<ol class="rank" data-panel="latest">' + rankRows(0) + '</ol>' +
-        '<div class="player" id="player"><button type="button" class="go" aria-label="Пусти">' + icon('play') + '</button><div><p class="info"><span class="now-playing">Слушај вест</span><span class="clock">0:00 / 2:58</span></p><div class="wave" aria-hidden="true">' +
+        '<div class="player-slot"><div class="player" id="player"><button type="button" class="go" aria-label="Пусти">' + icon('play') + '</button><div><p class="info"><span class="now-playing">Слушај вест</span><span class="clock">0:00 / 2:58</span></p><div class="wave" aria-hidden="true">' +
         WAVE.map(function (h) { return '<s style="height:' + h + 'px"></s>'; }).join('') + '</div></div>' +
-        '<div class="tools"><button type="button" data-vol="-10" aria-label="Тише">' + icon('speaker-low') + '</button><button type="button" data-vol="10" aria-label="Гласније">' + icon('speaker-high') + '</button><button type="button" class="speed" aria-label="Брзина">1×</button></div></div></section>';
+        '<div class="tools"><button type="button" data-vol="-10" aria-label="Тише">' + icon('speaker-low') + '</button><button type="button" data-vol="10" aria-label="Гласније">' + icon('speaker-high') + '</button><button type="button" class="speed" aria-label="Брзина">1×</button></div></div></div></section>';
     },
     people: function () {
       return '<section class="card widget"><h2 class="h24">Људи за људе</h2><p class="sub">Добра дела и људи који нас инспиришу.</p><div class="people">' +

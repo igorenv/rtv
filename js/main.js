@@ -109,6 +109,7 @@
     var go = $('.go', player);
     go.innerHTML = rtvIcon(on ? 'pause' : 'play').replace('<svg', '<svg width="24" height="24"');
     go.setAttribute('aria-label', on ? 'Паузирај' : 'Пусти');
+    dock();
     if (on) requestAnimationFrame(tick);
   }
   function tick(now) {
@@ -123,9 +124,27 @@
     audio.at = 0;
     playing(true);
     drawPlayer();
-    var r = player.getBoundingClientRect();
-    if (r.top < 0 || r.bottom > innerHeight) player.scrollIntoView({ block: 'center' });
   }
+  // The player floats only while audio plays and its own place is out of view.
+  var slot = player && player.parentElement, away = false;
+  function dock() {
+    if (!slot) return;
+    var float = audio.on && away;
+    // Keep the empty place the same height, so the page does not jump.
+    if (float && !player.classList.contains('float')) slot.style.height = slot.offsetHeight + 'px';
+    if (!float) slot.style.height = '';
+    player.classList.toggle('float', float);
+  }
+  function watch() {
+    if (!slot) return;
+    var r = slot.getBoundingClientRect();
+    var out = r.bottom <= 0 || r.top >= innerHeight;
+    if (out !== away) { away = out; dock(); }
+  }
+  addEventListener('scroll', watch, { passive: true });
+  addEventListener('resize', function () {
+    if (player) { player.classList.remove('float'); slot.style.height = ''; away = false; watch(); dock(); }
+  });
   if (player) $('.wave', player).addEventListener('click', function (e) {
     var r = this.getBoundingClientRect();
     audio.at = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)) * LENGTH;
@@ -198,6 +217,7 @@
     if ((b = hit('.foot-cols h3 button'))) return b.closest('div').classList.toggle('open');
     if (hit('.side-social .hide, .side-social .show')) {
       var closed = $('.side-social').classList.toggle('closed');
+      $('.side-social ' + (closed ? '.show' : '.hide')).focus({ preventScroll: true });
       return store.set('social', closed ? 'closed' : 'open');
     }
     if ((b = hit('[data-tabs] button'))) {
@@ -219,12 +239,17 @@
   });
 
   document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape') { closeMega(true); closeDrops(); hush(); }
+    if (e.key === 'Escape') { closeMega(true); closeDrops(); hush(); $$('.side-social button:hover, .side-social button:focus').forEach(function (b) { b.classList.add('tip-off'); }); }
     var t = e.target.closest && e.target.closest('[role=tab]');
     if (t && /^Arrow(Left|Right)$/.test(e.key)) {
       var all = $$('button', t.parentElement), n = all[(all.indexOf(t) + (e.key === 'ArrowRight' ? 1 : all.length - 1)) % all.length];
       n.focus(); n.click();
     }
+  });
+
+  // A tooltip closed with Esc can open again after the pointer or focus leaves.
+  $$('.side-social button').forEach(function (b) {
+    ['mouseleave', 'blur'].forEach(function (ev) { b.addEventListener(ev, function () { b.classList.remove('tip-off'); }); });
   });
 
   /* ---------- Start ---------- */
@@ -233,4 +258,5 @@
   var bar = store.get('social');
   if (bar === 'closed' || (!bar && innerWidth < 1400)) $('.side-social').classList.add('closed');
   if (location.hash && $(location.hash)) $(location.hash).scrollIntoView();
+  watch();
 })();
