@@ -21,7 +21,7 @@ Plain HTML, CSS and JavaScript. No build step and no libraries: open `index.html
 
 ## What works
 
-Light and dark theme, mega menu, mobile menu, weather city picker, Cyrillic to Latin switch, tabs, photo gallery, share menu with copy link, the comment form with its error messages, print, and hiding the social bar.
+Light and dark theme, mega menu, mobile menu, weather city picker, Cyrillic to Latin switch, tabs, photo gallery, share menu with copy link, the comment form with its error messages, print, hiding the social bar, and a back-to-top button that shows once the footer is on screen.
 
 ## What is simulated or missing
 

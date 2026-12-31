@@ -389,6 +389,21 @@
     ['mouseleave', 'blur'].forEach(function (ev) { b.addEventListener(ev, function () { b.classList.remove('tip-off'); }); });
   });
 
+  /* ---------- Back to top ---------- */
+  var toTop = document.querySelector('.to-top'), foot = document.querySelector('.footer');
+  if (toTop && foot) {
+    var placeTop = function () { toTop.classList.toggle('on', foot.getBoundingClientRect().top < innerHeight); };
+    addEventListener('scroll', placeTop, { passive: true });
+    addEventListener('resize', placeTop);
+    placeTop();
+    toTop.addEventListener('click', function () {
+      window.scrollTo({ top: 0, behavior: calm.matches ? 'auto' : 'smooth' });
+      // keyboard users continue from the header, not from the footer
+      var home = document.querySelector('.header .logo');
+      if (home) home.focus({ preventScroll: true });
+    });
+  }
+
   /* ---------- Start ---------- */
   setTheme(store.get('theme') || 'light');
   setScript(store.get('lang') === 'Lat' ? 'Lat' : 'Ћир');

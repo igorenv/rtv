@@ -101,7 +101,8 @@
         '<div><h3>Партнери</h3><p>Партнер Центра за компетентност за јавне медијске сервисе на западном Балкану</p><a href="#"><img class="dw" src="' + img('48da7d37', 'png') + '" alt="DW Akademie"></a></div>' +
         '<div><h3>Контактирај нас</h3><p>Јавна медијска установа<br>Радио-телевизија Војводине<br>Каменички пут 45,<br>21132 Нови Сад - Петроварадин,<br>Србија</p><p>Централа: +381 21 290 24 02</p><p>Имејл: <a class="mail" data-keep href="mailto:pisarnicaradija@rtv.rs">pisarnicaradija@rtv.rs</a></p></div></div>' +
         '<div class="foot-more"><div><h3>Прати нас</h3><div class="social">' + socialLinks() + '</div></div></div>' +
-        '<div class="legal"><span><a href="#">Услови преузимања</a><a href="#">Политика приватности</a><a data-keep href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">Orthodox Cross: CC BY-SA 3.0</a></span><span>© 2006-2026. Радио-телевизија Војводине - Сва права задржана</span></div></div></footer>';
+        '<div class="legal"><span><a href="#">Услови преузимања</a><a href="#">Политика приватности</a><a data-keep href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">Orthodox Cross: CC BY-SA 3.0</a></span><span>© 2006-2026. Радио-телевизија Војводине - Сва права задржана</span></div></div></footer>' +
+        '<button type="button" class="to-top" aria-label="Врати се на врх стране">' + icon('arrow-up') + '</button>';
     },
 
     guide: function () {

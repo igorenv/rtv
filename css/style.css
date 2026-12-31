@@ -406,8 +406,15 @@ a:hover > .title, a.title:hover, .links a:hover { color: var(--brand); }
 .toast button { display: grid; place-items: center; }
 .toast button i { width: 20px; height: 20px; }
 
+/* ---------- Back to top (shows once the footer is on screen) ---------- */
+.to-top { position: fixed; z-index: 9; right: 16px; bottom: 16px; display: grid; place-items: center; width: 56px; height: 56px; border-radius: 16px; background: var(--brand-solid); color: #fff; box-shadow: var(--shadow-m); visibility: hidden; opacity: 0; translate: 0 12px; transition: opacity var(--dur) var(--ease), translate var(--dur) var(--ease), visibility var(--dur), background-color var(--dur-fast) var(--ease); }
+.to-top.on { visibility: visible; opacity: 1; translate: 0 0; }
+.to-top:hover { background: #531f5b; }
+.to-top:focus-visible { border-radius: 16px; }
+body:has(.player.float) .to-top { bottom: 176px; }
+
 /* ---------- Prototype label ---------- */
-.proto { position: fixed; z-index: 40; right: 16px; bottom: 16px; padding: 4px 12px; border-radius: 99px; background: var(--bar); color: var(--bar-text); font: 500 12px/18px Roboto, Arial, sans-serif; box-shadow: var(--shadow-s); pointer-events: none; }
+.proto { position: fixed; z-index: 40; left: 16px; bottom: 16px; padding: 4px 12px; border-radius: 99px; background: var(--bar); color: var(--bar-text); font: 500 12px/18px Roboto, Arial, sans-serif; box-shadow: var(--shadow-s); pointer-events: none; }
 
 /* ---------- Laptops ---------- */
 @media (max-width: 1511px) {
@@ -434,7 +441,7 @@ a:hover > .title, a.title:hover, .links a:hover { color: var(--brand); }
   .menu-btn { display: grid; }
   .mega, .side-social { display: none; }
   .mobile.open { display: grid; gap: 8px; padding-top: 16px; }
-  body.menu-open main, body.menu-open footer, body.menu-open .phone-social { display: none; }
+  body.menu-open main, body.menu-open footer, body.menu-open .phone-social, body.menu-open .to-top { display: none; }
   .mobile .pill.bar { width: fit-content; max-width: 100%; }
   .mobile .pill.bar.links3 { flex-wrap: wrap; justify-content: flex-start; height: auto; padding: 10px 20px; gap: 12px 20px; border-radius: 24px; width: auto; }
   .mobile .acc { border-radius: 24px; background: var(--surface); padding: 8px 24px; }
@@ -481,6 +488,7 @@ a:hover > .title, a.title:hover, .links a:hover { color: var(--brand); }
   .foot-cols .open ul { display: block; }
   .foot-cols .open h3 i { transform: rotate(180deg); }
   .footer { padding: 24px 16px; gap: 32px; }
+  footer.wrap { padding-bottom: 88px !important; } /* room for the back-to-top button */
   .spot .text { grid-column: auto; }
   /* the phone design shows the first four items of long lists */
   .featured > .story:nth-child(n+5), .cols4 > :nth-child(n+5), .audio > :nth-child(n+5), .related > :nth-child(n+5) { display: none; }
@@ -501,7 +509,7 @@ a:hover > .title, a.title:hover, .links a:hover { color: var(--brand); }
   .art-grid .rail .player .tools { grid-column: 2; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
-@media print { .header, .side-social, .rail, .footer, .phone-social, .days, .actions, .toast, .related, .crumbs, .comments { display: none !important; } .art-grid { display: block; } }
+@media print { .header, .side-social, .rail, .footer, .phone-social, .days, .actions, .toast, .related, .crumbs, .comments, .to-top { display: none !important; } .art-grid { display: block; } }
 
 /* ---------- Floating player (while audio plays and its place is out of view) ---------- */
 .player-slot .player.float { position: fixed; z-index: 30; left: 50%; bottom: 48px; transform: translateX(-50%); width: min(472px, calc(100vw - 32px)); grid-template-columns: 48px minmax(0, 1fr) auto; align-items: center; border-radius: 36px; box-shadow: var(--shadow-l); }
