@@ -27,6 +27,9 @@
   --toggle-on: #637186;
   --toggle-on-icon: #fff;
   --error: #b00020;
+  --check-line: #9aa8bc;
+  --check-line-hover: #525e6f;
+  --check-on-hover: #531f5b;
   --success: #e0fcde;
   --success-text: #0b6a24;
   --scrim: rgba(246, 248, 251, .72);
@@ -56,6 +59,9 @@
   --toggle-on: #9aa8bc;
   --toggle-on-icon: #1a212b;
   --error: #ff8a96;
+  --check-line: #637186;
+  --check-line-hover: #9aa8bc;
+  --check-on-hover: #bd3ba2;
   --success: #12351c;
   --success-text: #bdf3c4;
   --scrim: rgba(15, 20, 27, .72);
@@ -396,7 +402,15 @@ a:hover > .title, a.title:hover, .links a:hover { color: var(--brand); }
 .field .err { padding: 0 16px; font-size: 12px; line-height: 18px; color: var(--error); }
 .field .left { padding: 0 16px; font-size: 12px; line-height: 18px; }
 .check { display: flex; align-items: center; gap: 8px; }
-.check input { flex: none; width: 24px; height: 24px; margin: 0; accent-color: var(--brand-solid); }
+/* Checkbox: states as in the DS component (Enabled, Hover, Focus). */
+.check { justify-self: start; cursor: pointer; }
+.check input { flex: none; appearance: none; width: 24px; height: 24px; margin: 0; border: 1px solid var(--check-line); border-radius: 8px; background: var(--surface) center / 24px no-repeat; cursor: pointer; transition: background-color var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease); }
+.check:hover input { border-color: var(--check-line-hover); }
+.check input:checked { border-color: transparent; background-color: var(--brand-solid); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12l4 4 8-8'/%3E%3C/svg%3E"); }
+.check:hover input:checked, .check input:checked:focus-visible { border-color: transparent; background-color: var(--check-on-hover); }
+.check input:focus-visible { border: 2px solid var(--brand); border-radius: 8px; outline: 0; }
+.check input:checked:focus-visible { border: 0; outline: 2px solid var(--brand); outline-offset: 0; }
+@media (forced-colors: active) { .check input { appearance: auto; } }
 .comment-form .btn.solid { width: auto; padding: 16px 24px; }
 
 /* ---------- Toast ---------- */
