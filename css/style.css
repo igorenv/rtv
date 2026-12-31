@@ -183,6 +183,8 @@ a:hover > .title, a.title:hover, .links a:hover { color: var(--brand); }
 .side-social.closed .social { display: none; }
 .side-social.closed .show { display: grid; }
 .side-social button { position: relative; }
+/* Narrower windows leave only a 40px side margin: the bar narrows to fit it instead of covering content. */
+@media (max-width: 1559px) { .side-social .social { width: 40px; border-radius: 0 20px 20px 0; } }
 .side-social .hide:hover, .side-social .hide:focus-visible { background: var(--circle); }
 .side-social .show:hover, .side-social .show:focus-visible { background: radial-gradient(circle closest-side, var(--circle) 98%, transparent), var(--surface); }
 /* Tooltip: RTV Bento DS, placement Right. The left padding lets the pointer move onto it. */
@@ -409,7 +411,7 @@ a:hover > .title, a.title:hover, .links a:hover { color: var(--brand); }
   .nav { margin-left: 24px; }
 }
 @media (max-width: 1439px) {
-  :root { --side: 24px; }
+  :root { --side: 40px; }
   .nav { padding: 0 12px; margin-left: 8px; }
   .nav button { padding: 0 10px; }
   .langs { gap: 12px; padding: 0 16px; }
