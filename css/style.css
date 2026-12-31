@@ -130,6 +130,9 @@ a:hover > .title, a.title:hover, .links a:hover { color: var(--brand); }
 .pill.bar a:hover { color: var(--bar-brand); }
 .pill.bar img { height: 24px; width: auto; position: relative; top: -1.75px; } /* lettering sits low in the channel logos; this puts it on the label's baseline */
 .pill.bar img.oradio { height: 13px; top: 0; }
+/* clickable logos fade on hover, as in the DS "Header Logo Link" */
+.pill.bar a img, .logo img { transition: opacity var(--dur-fast) var(--ease); }
+.pill.bar a:hover img, .logo:hover img { opacity: .7; }
 .pill.bar .live { color: var(--bar-brand); }
 .pill.bar.links3 { gap: 16px; flex: 1; justify-content: center; }
 .weather { position: relative; }
