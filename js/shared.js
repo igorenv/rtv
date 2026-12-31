@@ -107,7 +107,7 @@
     guide: function () {
       return '<section class="card widget"><h2 class="h24">Програмска шема</h2><p class="sub">19.11.2026.</p><div class="tabs" role="tablist" data-tabs="guide">' +
         ['ТВ 1', 'ТВ 2', 'РНС1', 'РНС2', 'РНС3'].map(function (t, i) { return '<button type="button" role="tab" aria-selected="' + !i + '">' + t + '</button>'; }).join('') +
-        '</div><div data-panel="guide">' + guideRows(0) + '</div><div><a class="btn" href="#">Цела програмска шема</a></div></section>';
+        '</div><div data-panel="guide">' + guideRows(0) + '</div><div><a class="btn" href="satnica.html">Цела програмска шема</a></div></section>';
     },
     latest: function () {
       return '<section class="card widget" data-reader><div class="tabs two" role="tablist" data-tabs="latest"><button type="button" role="tab" aria-selected="true">Најновије</button><button type="button" role="tab" aria-selected="false">Најчитаније</button></div>' +
