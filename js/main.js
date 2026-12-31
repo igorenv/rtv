@@ -182,6 +182,53 @@
     if (navigator.clipboard) navigator.clipboard.writeText(location.href).then(done, old); else old();
   }
 
+  /* ---------- Comments (nothing is sent in the prototype) ---------- */
+  var comments = $('#comments'), form = comments && $('form', comments);
+  var ERRORS = { name: 'Унеси своје име.', email: 'Унеси исправну e-mail адресу.', text: 'Унеси коментар.' };
+  function valid(field) {
+    var v = field.value.trim();
+    return field.name === 'email' ? /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v) : v !== '';
+  }
+  function mark(field, bad) {
+    var err = $('#' + field.id + '-err');
+    err.hidden = !bad;
+    err.textContent = bad ? ERRORS[field.name] : '';
+    if (bad) { field.setAttribute('aria-invalid', 'true'); field.setAttribute('aria-describedby', err.id); }
+    else { field.removeAttribute('aria-invalid'); field.removeAttribute('aria-describedby'); }
+    applyScript(err);
+  }
+  function count() {
+    var left = $('.left', form);
+    left.textContent = 'Преостали број словних места: ' + (1000 - form.elements.text.value.length);
+    applyScript(left);
+  }
+  function showComments(btn) {
+    comments.hidden = false;
+    btn.setAttribute('aria-expanded', 'true');
+    comments.scrollIntoView({ block: 'start' });
+    form.elements.name.focus({ preventScroll: true });
+  }
+  if (form) {
+    form.addEventListener('input', function (e) {
+      var f = e.target;
+      if (f.name === 'text') count();
+      if (f.getAttribute('aria-invalid') && valid(f)) mark(f, false);
+    });
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var first = null;
+      ['name', 'email', 'text'].forEach(function (n) {
+        var f = form.elements[n], bad = !valid(f);
+        mark(f, bad);
+        if (bad && !first) first = f;
+      });
+      if (first) return first.focus();
+      form.reset();
+      count();
+      say('Коментар је послат. Биће објављен након одобрења.');
+    });
+  }
+
   /* ---------- Clicks ---------- */
   function setCity(i) {
     var w = RTV.weather[i];
@@ -225,6 +272,7 @@
       all.forEach(function (t) { t.setAttribute('aria-selected', t === b); });
       return render($('[data-panel=' + key + ']', box.parentElement), key === 'guide' ? RTV.guideRows(i) : RTV.rankRows(i));
     }
+    if ((b = hit('[data-comment]'))) return showComments(b);
     if (hit('[data-read]')) return readAloud();
     if (hit('.player .go')) return playing(!audio.on);
     if ((b = hit('.player .speed'))) { audio.speed = (audio.speed + 1) % SPEEDS.length; b.textContent = SPEEDS[audio.speed] + '×'; return; }

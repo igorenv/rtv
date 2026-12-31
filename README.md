@@ -18,7 +18,7 @@ Plain HTML, CSS and JavaScript. No build step and no libraries: open `index.html
 
 ## What works
 
-Light and dark theme, mega menu, mobile menu, weather city picker, Cyrillic to Latin switch, tabs, photo gallery, share menu with copy link, print, and hiding the social bar.
+Light and dark theme, mega menu, mobile menu, weather city picker, Cyrillic to Latin switch, tabs, photo gallery, share menu with copy link, the comment form with its error messages, print, and hiding the social bar.
 
 ## What is simulated or missing
 
@@ -26,7 +26,7 @@ Light and dark theme, mega menu, mobile menu, weather city picker, Cyrillic to L
 - The audio player counts time but plays no sound.
 - "Најчитаније" uses the same five stories in a sample order, because the design only shows "Најновије".
 - The schedule has content only for ТВ 1.
-- Search, live stream, comments, sharing to networks and the other languages show a short message.
+- Search, live stream, sending comments, sharing to networks and the other languages show a short message.
 - Links to pages that are not in the prototype show the same kind of message.
 - On phones, long lists show the first four items, as in the Figma phone layouts.
 - Layouts between phone and 1512 px are not in Figma. They were worked out here.
