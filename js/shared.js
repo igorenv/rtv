@@ -35,7 +35,7 @@
     return '<a href="' + to + '">' + text + '</a>';
   }
   function logo(name, alt, href, cls) {
-    return '<a class="ch" href="' + (href || '#') + '"><img' + (cls ? ' class="' + cls + '"' : '') + ' src="assets/logo/' + name + '.svg" alt="' + alt + '"></a>';
+    return '<a href="' + (href || '#') + '"><img' + (cls ? ' class="' + cls + '"' : '') + ' src="assets/logo/' + name + '.svg" alt="' + alt + '"></a>';
   }
   function socialLinks() {
     return SOCIAL.map(function (s) {
@@ -90,7 +90,7 @@
         '</div><div class="wrap mega" hidden></div></header><div class="scrim" hidden></div>';
     },
     social: function () {
-      return '<aside class="side-social" aria-label="Друштвене мреже"><div class="social">' + socialLinks() + '<button type="button" class="hide" aria-label="Сакриј друштвене мреже" aria-expanded="true">' + icon('caret-left') + '<span class="tip" aria-hidden="true">Сакриј</span></button></div><button type="button" class="show" aria-label="Прикажи друштвене мреже" aria-expanded="false">' + icon('caret-right') + '<span class="tip" aria-hidden="true">Прикажи</span></button></aside>';
+      return '<aside class="side-social" aria-label="Друштвене мреже"><div class="social">' + socialLinks() + '<button type="button" class="hide" aria-label="Сакриј друштвене мреже" aria-expanded="true">' + icon('caret-left') + '<span class="tip" aria-hidden="true"><span>Сакриј</span></span></button></div><button type="button" class="show" aria-label="Прикажи друштвене мреже" aria-expanded="false">' + icon('caret-right') + '<span class="tip" aria-hidden="true"><span>Прикажи</span></span></button></aside>';
     },
     footer: function () {
       return '<div class="wrap phone-social"><div class="social">' + socialLinks() + '</div></div>' +

@@ -23,7 +23,7 @@
   --bar: #27313f;
   --bar-text: #f6f8fb;
   --bar-brand: #e376cc;
-  --bar-hover: #3a4658;
+  --circle: #eceff4;
   --toggle-on: #637186;
   --toggle-on-icon: #fff;
   --error: #b00020;
@@ -45,6 +45,7 @@
   --brand: #e376cc;
   --brand-hover: #f3b5e5;
   --brand-tint: #3a2440;
+  --circle: #323e4f;
   --divider: #3a4658;
   --chip: #323e4f;
   --highlight: rgba(0, 0, 0, .6);
@@ -117,8 +118,6 @@ a:hover > .title, a.title:hover, .links a:hover { color: var(--brand); }
 .pill.owner { padding: 0 12px; font: 500 12px/18px Roboto, Arial, sans-serif; color: var(--text-2); }
 .pill.bar { gap: 12px; padding: 0 20px; background: var(--bar); color: var(--bar-text); font: 500 14px/20px Roboto, Arial, sans-serif; }
 .pill.bar a:hover { color: var(--bar-brand); }
-.pill.bar a.ch { display: flex; margin: -4px -6px; padding: 4px 6px; border-radius: 16px; }
-.pill.bar a.ch:hover, .pill.bar a.ch:focus-visible { background: var(--bar-hover); }
 .pill.bar img { height: 24px; width: auto; }
 .pill.bar img.oradio { height: 13px; }
 .pill.bar .live { color: var(--bar-brand); }
@@ -178,14 +177,18 @@ a:hover > .title, a.title:hover, .links a:hover { color: var(--brand); }
 .social a img, .social a i { width: 24px; height: 24px; }
 .side-social { position: fixed; z-index: 9; left: 0; top: 50%; transform: translateY(-50%); }
 .side-social .social { flex-direction: column; width: 56px; padding: 16px 0; gap: 4px; border-radius: 0 28px 28px 0; background: var(--surface); box-shadow: var(--shadow-m); }
-.side-social .hide { display: grid; place-items: center; width: 40px; height: 40px; border-top: 1px solid var(--divider); margin-top: 4px; }
+.side-social .hide { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; margin-top: 5px; }
+.side-social .hide::before { content: ""; position: absolute; left: 4px; right: 4px; top: -5px; height: 1px; background: var(--divider); }
 .side-social .show { display: none; place-items: center; width: 40px; height: 56px; border-radius: 0 28px 28px 0; background: var(--surface); box-shadow: var(--shadow-m); }
 .side-social.closed .social { display: none; }
 .side-social.closed .show { display: grid; }
-.side-social button:hover { color: var(--brand); }
 .side-social button { position: relative; }
-.side-social .tip { position: absolute; z-index: 0; left: 100%; top: 50%; transform: translateY(-50%); padding: 4px 8px 4px 20px; visibility: hidden; white-space: nowrap; color: var(--bar-text); font: 500 12px/18px Roboto, Arial, sans-serif; }
-.side-social .tip::before { content: ""; position: absolute; z-index: -1; inset: 0 0 0 12px; border-radius: 8px; background: var(--bar); }
+.side-social .hide:hover, .side-social .hide:focus-visible { background: var(--circle); }
+.side-social .show:hover, .side-social .show:focus-visible { background: radial-gradient(circle closest-side, var(--circle) 98%, transparent), var(--surface); }
+/* Tooltip: RTV Bento DS, placement Right. The left padding lets the pointer move onto it. */
+.side-social .tip { position: absolute; left: 100%; top: 50%; transform: translateY(-50%); padding-left: 17px; visibility: hidden; white-space: nowrap; }
+.side-social .tip::before { content: ""; position: absolute; left: 12px; top: 50%; margin-top: -4px; width: 5px; height: 8px; background: #1a212b; clip-path: polygon(100% 0, 0 50%, 100% 100%); }
+.side-social .tip span { display: block; padding: 8px 16px; border-radius: 8px; background: #1a212b; color: #f6f8fb; font: 500 12px/18px Roboto, Arial, sans-serif; }
 .side-social button:hover .tip, .side-social button:focus-visible .tip { visibility: visible; }
 .side-social button.tip-off .tip { visibility: hidden; }
 
