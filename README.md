@@ -17,6 +17,7 @@ Plain HTML, CSS and JavaScript. No build step and no libraries: open `index.html
 - `js/main.js`: interactions.
 - Motion: durations and easing are tokens in `css/style.css`; animation rules are in its "Motion" section. All of it is off when the reader asks for reduced motion.
 - `js/icons.js`: Phosphor icons used on the pages.
+- `js/icon-motion.js`: icon animation on mouse hover and keyboard focus. `ikone.html` shows every icon on one screen.
 - `assets/`: logos and programme graphics exported from Figma, picture placeholders, and the Roboto font.
 
 ## What works
